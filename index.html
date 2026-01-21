@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tech-Edu Hub (2022 개정 교육과정)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="logo-container">
+            <div class="logo-icon"><ion-icon name="hardware-chip-outline"></ion-icon></div>
+            <div>
+                <h1>Interactive Tech-Edu Hub</h1>
+                <p>미래를 여는 기술, 꿈을 잇는 교육</p>
+            </div>
+        </div>
+    </header>
+
+    <nav id="main-nav">
+        <ul>
+            <li data-target="curriculum" class="nav-item"><ion-icon name="book-outline"></ion-icon> 교육과정</li>
+            <li data-target="tech-area" class="nav-item active"><ion-icon name="construct-outline"></ion-icon> 5대 기술 영역
+            </li>
+            <li data-target="digital-sw" class="nav-item"><ion-icon name="code-slash-outline"></ion-icon> 디지털·SW</li>
+            <li data-target="career" class="nav-item"><ion-icon name="briefcase-outline"></ion-icon> Career Roadmap</li>
+            <li data-target="game-zone" class="nav-item"><ion-icon name="game-controller-outline"></ion-icon> Mini Game
+            </li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- 1. Curriculum Guide Section -->
+        <section id="curriculum" class="content-section">
+            <h2 class="section-title">2022 개정 기술·가정 교육과정 가이드</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎯 핵심 역량</h3>
+                    <ul class="check-list">
+                        <li>기술적 문제 해결 능력</li>
+                        <li>기술 시스템 설계 능력</li>
+                        <li>기술 활용 능력</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📚 주요 학습 목표</h3>
+                    <p>기술의 발달과 사회 변화를 이해하고, 다양한 기술적 문제를 창의적으로 해결하며, 지속 가능한 미래를 위한 기술 소양을 함양한다.</p>
+                </div>
+                <div class="card">
+                    <h3>💡 디지털 전환</h3>
+                    <p>인공지능(AI), 데이터 분석, 소프트웨어 활용 능력을 기술 교육 전반에 통합하여 디지털 대전환 시대에 대비한다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 5 Tech Areas Section -->
+        <section id="tech-area" class="content-section active">
+            <!-- Tech Nav Area -->
+            <div class="tech-nav">
+                <button class="tech-btn active" data-tech="manufacturing" style="--color: #AEC6CF;">
+                    <ion-icon name="hammer-outline"></ion-icon> 제조
+                </button>
+                <button class="tech-btn" data-tech="construction" style="--color: #FFCC80;">
+                    <ion-icon name="business-outline"></ion-icon> 건설
+                </button>
+                <button class="tech-btn" data-tech="transportation" style="--color: #98FB98;">
+                    <ion-icon name="car-sport-outline"></ion-icon> 수송
+                </button>
+                <button class="tech-btn" data-tech="communication" style="--color: #CAB5D3;">
+                    <ion-icon name="wifi-outline"></ion-icon> 통신
+                </button>
+                <button class="tech-btn" data-tech="biotech" style="--color: #FFAB91;">
+                    <ion-icon name="leaf-outline"></ion-icon> 생물
+                </button>
+            </div>
+
+            <div class="tech-content-wrapper">
+                <div class="tech-header">
+                    <h2 id="tech-title">제조 기술 (Manufacturing)</h2>
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-sub="lesson">수업 내용</button>
+                        <button class="sub-tab" data-sub="assessment">수행평가/루브릭</button>
+                        <button class="sub-tab" data-sub="quiz">Smart Quiz</button>
+                    </div>
+                </div>
+
+                <!-- Sub Tab: Lesson -->
+                <div id="lesson" class="sub-content active">
+                    <div id="lesson-dynamic-content" class="lesson-body">
+                        <!-- JS Injected Content -->
+                    </div>
+                    <!-- Drag and Drop Interactive Module -->
+                    <div id="interactive-module" class="interactive-box">
+                        <h3>🧩 Interactive Challenge</h3>
+                        <p id="interactive-inst">아래 요소를 올바른 순서대로 드래그하여 배치하세요!</p>
+                        <div class="dnd-container" id="dnd-area">
+                            <!-- JS Injected DnD Elements -->
+                        </div>
+                        <button id="dnd-check-btn" class="action-btn">확인하기</button>
+                        <div id="dnd-feedback"></div>
+                    </div>
+                </div>
+
+                <!-- Sub Tab: Assessment -->
+                <div id="assessment" class="sub-content">
+                    <div class="video-section">
+                        <h3>📹 실습 가이드 영상</h3>
+                        <div class="video-frame-container">
+                            <iframe id="tech-video" src="" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="rubric-section">
+                        <h3>📊 평가 루브릭 (Assessment Rubric)</h3>
+                        <div class="table-responsive">
+                            <table id="rubric-table">
+                                <thead>
+                                    <tr>
+                                        <th width="20%">평가 요소</th>
+                                        <th width="26%">상 (Excellent)</th>
+                                        <th width="27%">중 (Good)</th>
+                                        <th width="27%">하 (Needs Improvement)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- JS Injected Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub Tab: Quiz -->
+                <div id="quiz" class="sub-content">
+                    <div class="quiz-header-bar">
+                        <h3>📝 Knowledge Check (15문항)</h3>
+                        <span id="quiz-score">Score: 0</span>
+                    </div>
+                    <div id="quiz-list" class="quiz-grid">
+                        <!-- JS Injected Questions -->
+                    </div>
+                    <button id="quiz-submit-btn" class="full-btn">채점 및 결과 확인</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Digital & SW Section -->
+        <section id="digital-sw" class="content-section">
+            <h2 class="section-title">디지털 역량 & SW 코딩</h2>
+
+            <div class="split-layout">
+                <div class="code-editor-area">
+                    <h3>💻 HTML Code Sandbox</h3>
+                    <p>아래에 HTML 코드를 입력하면 오른쪽 미리보기에 즉시 반영됩니다.</p>
+                    <textarea id="code-input" spellcheck="false">&lt;h1&gt;Hello, Tech World!&lt;/h1&gt;
+&lt;p&gt;이곳은 나만의 웹페이지입니다.&lt;/p&gt;
+&lt;button&gt;클릭해보세요&lt;/button&gt;
+&lt;style&gt;
+  h1 { color: #4a90e2; }
+  button { background: tomato; color: white; border: none; padding: 5px 10px; border-radius: 5px;}
+&lt;/style&gt;</textarea>
+                </div>
+                <div class="code-preview-area">
+                    <h3>미리보기 (Preview)</h3>
+                    <iframe id="code-output"></iframe>
+                </div>
+            </div>
+
+            <div class="digi-citizenship">
+                <h3>🛡️ 디지털 시민성 (Digital Citizenship)</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <ion-icon name="finger-print-outline"></ion-icon>
+                        <h4>개인정보 보호</h4>
+                        <p>비밀번호는 주기적으로 변경하고, 개인 신상 정보는 SNS에 신중히 공유합니다.</p>
+                    </div>
+                    <div class="info-card">
+                        <ion-icon name="chatbubbles-outline"></ion-icon>
+                        <h4>인터넷 윤리</h4>
+                        <p>악플 대신 선플을 달고, 타인의 저작권을 존중하며 올바른 언어를 사용합니다.</p>
+                    </div>
+                    <div class="info-card">
+                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                        <h4>저작권 준수</h4>
+                        <p>이미지, 폰트, 소스 코드는 라이선스를 확인하고 출처를 밝힌 후 사용합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Career Roadmap Section -->
+        <section id="career" class="content-section">
+            <h2 class="section-title">🚀 Future Career Roadmap</h2>
+            <div class="chart-container">
+                <h3>📈 기술 분야별 미래 유망도 (예시 데이터)</h3>
+                <!-- Simple CSS Bar Chart -->
+                <div class="simple-chart">
+                    <div class="bar-group">
+                        <label>AI/SW</label>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 95%;">95%</div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>바이오/헬스</label>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 90%;">90%</div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>미래 수송</label>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 85%;">85%</div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>로봇/자동화</label>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 88%;">88%</div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <label>스마트 건설</label>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 80%;">80%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🏢 관련 기업 정보 (Data Driven)</h3>
+            <div id="company-card-list" class="company-grid-large">
+                <!-- JSON Loaded Here -->
+                <div class="loading-spinner">데이터를 불러오는 중입니다...</div>
+            </div>
+        </section>
+
+        <!-- 5. Mini Game Zone -->
+        <section id="game-zone" class="content-section">
+            <h2 class="section-title">🕹️ Tech Mini Game Zone</h2>
+            <div class="game-wrapper">
+                <div class="game-header">
+                    <h3>🧠 기술 용어 메모리 게임</h3>
+                    <p>뒤집힌 카드 중 짝이 맞는 기술 용어와 설명을 찾아보세요!</p>
+                    <div class="game-controls">
+                        <span>Moves: <b id="move-count">0</b></span>
+                        <button id="restart-game-btn" class="action-btn">게임 다시 시작</button>
+                    </div>
+                </div>
+                <div id="memory-game-board" class="memory-grid">
+                    <!-- Cards will be generated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Interactive Tech-Edu Hub. Designed for Future Engineers.</p>
+        <p class="citation">Data source: technology_data.json based on 2022 Revised Curriculum</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
